@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+      }
+
+      .a4 {
+        position: relative;
+        margin: 0 auto;
+        size: a4;
+        height: 29.7cm;
+        width: 21cm;
+      }
+
+      .wrapper {
+        background-color: white;
+        height: 2859px;
+        width: 1737px;
+        transform-origin: center center;
+        position: absolute;
+        top: 57%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.6);
+      }
+
+      @media print {
+        @page {
+          size: A4;
+          margin: 0;
+        }
+
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+          background: white !important;
+          height: 100vh;
+          overflow: hidden;
+        }
+
+        .a4 {
+          width: 100vw;
+          height: 100vh;
+          margin: 0;
+          box-shadow: none;
+          page-break-after: avoid;
+        }
+        .wrapper {
+          transform: translate(-50%, -50%) scale(0.31);
+        }
+        .controls {
+          display: none !important;
+        }
+      }
+
+      .rectangle {
+        position: absolute;
+        width: 1737px;
+        height: 955px;
+        top: 0px;
+        left: 0;
+        border: 5px dashed #888;
+      }
+
+      .rectangle2 {
+        border: 5px solid #000000;
+        top: 950px;
+      }
+
+      .rectangle3 {
+        z-index: -1;
+        top: 1900px;
+      }
+
+      .image {
+        position: absolute;
+        width: 287px;
+        height: 267px;
+        top: 12px;
+        left: 1420px;
+        object-fit: cover;
+      }
+
+      .NAME-FATH-HUS {
+        position: absolute;
+        width: 1662px;
+        top: 202px;
+        left: 25px;
+        font-family: "Poppins", sans-serif;
+        font-weight: 500;
+        color: #000000;
+        font-size: 34px;
+        letter-spacing: 0;
+        line-height: 86px;
+      }
+
+      .MERCHANT-ID {
+        position: absolute;
+        top: 11px;
+        left: 25px;
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        color: #000000;
+        font-size: 34px;
+        text-align: center;
+        letter-spacing: 0;
+        line-height: 48px;
+      }
+
+      .balance-enquiry-via {
+        position: absolute;
+        top: 873px;
+        left: 25px;
+        font-family: "Poppins", sans-serif;
+        font-weight: 400;
+        color: #000000;
+        font-size: 28px;
+        letter-spacing: 0;
+        line-height: 85px;
+        white-space: nowrap;
+      }
+
+      .div {
+        position: absolute;
+        width: 227px;
+        height: 289px;
+        top: 284px;
+        left: 1457px;
+        border: 2px solid;
+        border-color: #000000;
+      }
+
+      .img {
+        position: absolute;
+        width: 408px;
+        height: 330px;
+        top: 312px;
+        left: 681px;
+        object-fit: cover;
+      }
+
+      .image-2 {
+        position: absolute;
+        width: 797px;
+        height: 144px;
+        top: 12px;
+        left: 471px;
+        object-fit: cover;
+      }
+
+      .group {
+        position: absolute;
+        width: 199px;
+        height: 146px;
+        top: 771px;
+        left: 1486px;
+      }
+
+      .image-3 {
+        position: absolute;
+        width: 143px;
+        height: 117px;
+        top: 0;
+        left: 28px;
+      }
+
+      .image-4 {
+        position: absolute;
+        width: 199px;
+        height: 28px;
+        top: 117px;
+        left: 0;
+      }
+
+      /* Control Buttons */
+      .controls {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .btn:hover {
+        background: #0056b3;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="controls">
+      <button class="btn" id="backBtn">Back</button>
+      <button class="btn" id="printBtn">Print Passbook</button>
+    </div>
+
+    <div class="a4">
+      <div class="wrapper">
+        <div class="rectangle"></div>
+        <div class="rectangle rectangle2">
+          <img class="image" src="libs/image 3.png" />
+          <p class="NAME-FATH-HUS">
+            NAME :-<br />FATH/HUS :-<br />ACCOUNT NO :-<br />IFSC CODE :-
+            INDB0000447<br />CIF ID :-<br />AADHAAR NO :-<br />CUS MOBILE NO
+            :-<br />BC NAME :-
+          </p>
+          <p class="MERCHANT-ID">MERCHANT ID : <br />BRANCH :</p>
+          <p class="balance-enquiry-via">
+            Balance enquiry via missed call service :-
+            <span style="font-weight: 500;">1800 2741 000</span>
+          </p>
+          <div class="div"></div>
+          <img class="img" src="libs/image 6.png" />
+          <img class="image-2" src="libs/image 5.png" />
+          <div class="group">
+            <img class="image-3" src="libs/image 8.png" />
+            <img class="image-4" src="libs/image 9.png" />
+          </div>
+        </div>
+        <div class="rectangle rectangle3"></div>
+      </div>
+    </div>
+    <script src="indusind.js"></script>
+  </body>
+</html>

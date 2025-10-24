@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8" />
+  <style>
+    * {
+      -webkit-font-smoothing: antialiased;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      margin: 0px;
+      height: 100%;
+      font-family: Arial, sans-serif;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #4a90e2 !important;
+      outline: -webkit-focus-ring-color auto 5px !important;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* A4 Container */
+    .a4-container {
+      width: 210mm;
+      /* A4 width = 794px at 96dpi */
+      height: 297mm;
+      /* A4 height = 1123px at 96dpi */
+      background: white;
+      margin: 20px auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: visible;
+      /* Allow content to show even if it overflows slightly */
+    }
+
+    /* Screen View Styles */
+    @media screen {
+      body {
+        background: #f5f5f5;
+        padding: 20px 0;
+        zoom:140%;
+      }
+
+      .frame {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+      }
+
+      .frame .group-wrapper {
+        width: 1737px;
+        height: 2865px;
+        transform-origin: center center;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.37);
+      }
+
+      /* Show rectangles in screen view too */
+      .frame .rectangle,
+      .frame .rectangle-2 {
+        display: block !important;
+      }
+    }
+
+    /* Print Styles - Fixed for single A4 page */
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: white !important;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .a4-container {
+        width: 100vw;
+        height: 100vh;
+        margin: 0;
+        box-shadow: none;
+        page-break-after: avoid;
+      }
+
+      .frame {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+      }
+
+      .frame .group-wrapper {
+        width: 1737px;
+        height: 2865px;
+        transform-origin: center center;
+        position: absolute;
+        top: 57%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.31);
+      }
+
+      .frame .rectangle,
+      .frame .rectangle-2 {
+        display: block !important;
+      }
+    }
+
+    .frame .group {
+      position: relative;
+      width: 1745px;
+      height: 2865px;
+      /* Full height restored */
+    }
+
+    .frame .rectangle {
+      position: absolute;
+      width: 1737px;
+      height: 955px;
+      top: 2px;
+      left: 0;
+      border: 5px dashed #888;
+    }
+
+    .frame .overlap-group {
+      position: absolute;
+      width: 1737px;
+      height: 1910px;
+      /* Full overlap group height */
+      top: 952px;
+      left: 0;
+    }
+
+    .frame .div {
+      position: absolute;
+      width: 1737px;
+      height: 955px;
+      top: 0;
+      left: 0;
+      background-color: #ffffff;
+      border: 5px solid #000000;
+    }
+
+    .frame .rectangle-2 {
+      position: absolute;
+      width: 1737px;
+      height: 955px;
+      top: 950px;
+      left: 0;
+      border: 5px dashed #888;
+          z-index: -1;
+    }
+
+    .frame .image {
+      width: 194px;
+      height: 90px;
+      top: 45px;
+      left: 39px;
+      position: absolute;
+      object-fit: cover;
+    }
+
+    .frame .img {
+      width: 548px;
+      height: 128px;
+      top: 7px;
+      left: 594px;
+      position: absolute;
+      object-fit: cover;
+    }
+
+    .frame .image-2 {
+      width: 287px;
+      height: 267px;
+      top: 18px;
+      left: 1433px;
+      position: absolute;
+      object-fit: cover;
+    }
+
+    .frame .BRANCH-b-KOTHI-wrapper {
+      position: absolute;
+      width: 1396px;
+      height: 54px;
+      top: 162px;
+      left: 39px;
+    }
+
+    .frame .BRANCH-b-KOTHI {
+      position: absolute;
+      width: 1394px;
+      top: 0;
+      left: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      font-weight: 500;
+      color: transparent;
+      font-size: 36px;
+      letter-spacing: 0;
+      line-height: normal;
+    }
+
+    .frame .text-wrapper {
+      color: #000000;
+    }
+
+    .frame .span {
+      color: #8b8b8b;
+    }
+
+    .frame .NAME-FATH-HUS-CIF-ID {
+      position: absolute;
+      width: 1662px;
+      top: 248px;
+      left: 35px;
+      font-family: "Poppins", Arial, sans-serif;
+      font-weight: 500;
+      color: #000000;
+      font-size: 34px;
+      letter-spacing: 0;
+      line-height: 80px;
+      z-index:2;
+    }
+
+    .frame .p {
+      position: absolute;
+      top: 808px;
+      left: 35px;
+      font-family: "Poppins", Arial, sans-serif;
+      font-weight: 500;
+      color: #000000;
+      font-size: 34px;
+      letter-spacing: 0;
+      line-height: 80px;
+      white-space: nowrap;
+    }
+
+    .frame .balance-enquiry-via {
+      position: absolute;
+      top: 873px;
+      left: 35px;
+      font-family: "Poppins", Arial, sans-serif;
+      font-weight: 400;
+      color: #000000;
+      font-size: 28px;
+      letter-spacing: 0;
+      line-height: 85px;
+      white-space: nowrap;
+    }
+
+    .frame .rectangle-3 {
+      position: absolute;
+      width: 227px;
+      height: 289px;
+      top: 285px;
+      left: 1470px;
+      border: 4px solid;
+      border-color: #000000;
+    }
+
+    .frame .text-wrapper-2 {
+      position: absolute;
+      top: 864px;
+      left: 1200px;
+      font-family: "Poppins", Arial, sans-serif;
+      font-weight: 500;
+      color: #000000;
+      font-size: 34px;
+      letter-spacing: 0;
+      line-height: 80px;
+      white-space: nowrap;
+    }
+
+    .frame .image-3 {
+      width: 291px;
+      height: 357px;
+      top: 341px;
+      left: 742px;
+      position: absolute;
+      object-fit: cover;
+    }
+
+    /* Control Buttons */
+    .controls {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      zoom:70%;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+    }
+
+    @media print {
+      .controls {
+        display: none;
+      }
+    }
+
+    /* Page indicator */
+    .page-info {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      z-index: 1000;
+    }
+
+    @media print {
+      .page-info {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="controls">
+    <button class="btn" id="backBtn">Back</button>
+    <button class="btn" id="printBtn">Print Passbook</button>
+  </div>
+
+  <div id="accountForm" style="display: none; text-align: center; padding: 20px;">
+    <h2>Enter Account Number</h2>
+    <input type="text" id="accountInput" placeholder="Enter account number" style="padding: 8px; margin: 10px; width: 200px;">
+    <button class="btn" id="submitAccount">Submit</button>
+  </div>
+
+  <div class="a4-container" id="passbookContainer" style="display: none;">
+    <div class="frame">
+      <div class="group-wrapper">
+        <div class="group">
+          <div class="rectangle"></div>
+          <div class="overlap-group">
+            <div class="div"></div>
+            <div class="rectangle-2"></div>
+            <img class="image" src="libs/v2_6.png"/>
+            <img class="img" src="libs/v2_9.png" />
+            <img class="image-2" src="libs/v2_12.png" />
+            <div class="BRANCH-b-KOTHI-wrapper">
+              <p class="BRANCH-b-KOTHI">
+                <span class="text-wrapper">BRANCH :- B.KOTHI (4690)</span>
+                <span class="span">&nbsp;&nbsp;&nbsp;&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp; </span>
+                <span class="text-wrapper">BC CODE:- K012000761&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                <span class="span">|</span>
+                <span class="text-wrapper">&nbsp;&nbsp;&nbsp;&nbsp;SSA - MULKIYA </span>
+              </p>
+            </div>
+            <p class="NAME-FATH-HUS-CIF-ID">
+              NAME :- {{data.fullName}} <br />
+              FATH/HUS :- {{data.fsName}} <br />
+              ACCOUNT NO :- {{data.accountNumber}} <br />
+              IFSC CODE :- PUNB0MBGB06 <br />
+              CIF ID :- {{data.cifId}} <br />
+              AADHAAR NO :- {{data.aadharNumber}} <br />
+              CUS MOBILE NO :- {{data.mobile}}
+            </p>
+            <p class="p">BC NAME ➜ PREMANAND PRABHAKAR</p>
+            <p class="balance-enquiry-via">Balance enquiry via missed call service :- 9223008811</p>
+            <div class="rectangle-3"></div>
+            <div class="text-wrapper-2">Bc Sign ……………………………………………..</div>
+            <img class="image-3" src="libs/v3_28.png" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="passbook.js"></script>
+</body>
+
+</html>
